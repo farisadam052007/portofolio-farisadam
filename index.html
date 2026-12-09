@@ -1,32 +1,72 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portofolio | M. Faris Adam Sumakerti Al-Hakim</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kas Kelas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<section class="slide hero" id="beranda">
-<header class="top"><div class="brand">M. FARIS ADAM SUMAKERTI AL-HAKIM <span style="color:#78945f">/ PORTOFOLIO</span></div><nav class="nav"><a class="active" href="#beranda">01 · Tentang</a><a href="#proyek">02 · Proyek</a></nav></header>
-<div class="intro"><div><div class="eyebrow">Halo, senang bertemu denganmu</div><h1>Saya<br><span>Faris Adam.</span></h1><p class="lead">Mahasiswa Teknik Informatika di UIN Sunan Gunung Djati Bandung, dengan minat pada Web Development dan AI Engineering. Saya senang membangun solusi digital dan terus mengembangkan kemampuan lewat proyek nyata.</p><div class="chips"><span class="chip">✳ Kreatif</span><span class="chip">✳ Suka belajar</span><span class="chip">✳ Web Developer</span><span class="chip">✳ AI Engineer</span></div></div><div class="portrait"><img src="foto-faris.jpeg" alt="Foto M. Faris Adam Sumakerti Al-Hakim"><div class="caption">Teknik Informatika · UIN Sunan Gunung Djati Bandung</div></div></div>
-<div class="bottom"><span>Portofolio pribadi · 2026</span><a class="scroll" href="#proyek">Geser untuk lihat proyek ↓</a></div>
-</section>
-<section class="slide projects" id="proyek">
-<header class="top"><div class="brand">KARYA PILIHAN</div><nav class="nav"><a href="#beranda">01 · Tentang</a><a class="active" href="#proyek">02 · Proyek</a></nav></header>
-<div class="project-head"><div class="eyebrow">Dibuat dengan rasa ingin tahu</div><h2>Proyek pilihan<span style="color:#78945f">.</span></h2><p>Beberapa karya, tugas, atau eksperimen yang pernah saya buat. Ganti contoh ini dengan proyekmu sendiri.</p></div>
-<div class="cards">
-<article class="card"><div class="art one"><div class="number">01</div></div><div class="cardbody"><div class="meta">Web App · JavaScript</div><h3>Aplikasi Kas Kelas</h3><p>Catat pemasukan dan pengeluaran, kelola iuran anggota, pantau saldo bulanan, dan unduh transaksi sebagai CSV.</p><a class="project-link" href="kas-kelas/index.html" target="_blank" rel="noopener noreferrer">Buka proyek ↗</a></div></article>
-<article class="card"><div class="art two"><div class="number">02</div></div><div class="cardbody"><div class="meta">C++ · Aplikasi Konsol</div><h3>Sistem Kasir Sederhana</h3><p>Kelola daftar menu, catat pesanan beberapa barang, hitung total belanja dan kembalian, dengan akses PIN.</p><div class="project-actions"><a class="project-link" href="kasir-sederhana/Kasir_sederhana.cpp" download>Source C++ ↓</a><a class="project-link" href="kasir-sederhana/Kasir_sederhana.exe" download>Program .exe ↓</a><a class="project-link" href="https://drive.google.com/file/d/1bWkcRlxqoy_coDqMGWg6wcxx4qanJAkP/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Tonton Demo ▶</a></div></div></article>
-<article class="card"><div class="art three"><div class="number">03</div></div><div class="cardbody"><div class="meta">Kegiatan · 2026</div><h3>[Proyek Ketiga]</h3><p>Ceritakan kegiatan sekolah, komunitas, atau karya tim yang paling kamu banggakan.</p></div></article>
-</div>
-<footer class="foot"><span>© 2026 · M. Faris Adam Sumakerti Al-Hakim</span><div class="contact"><a href="mailto:sumakertiadam@gmail.com">sumakertiadam@gmail.com</a><a href="https://www.linkedin.com/in/m-faris-adam-sumakerti-al-hakim-36346244b" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><div class="arrows"><a href="#beranda" aria-label="Slide sebelumnya">↑</a><a href="#beranda" aria-label="Kembali ke slide pertama">↩</a></div></footer>
-</section>
-<script src="script.js" defer></script></body></html>
+<main class="app">
 
+    <header class="top">
+        <div>
+            <h1>Kas Kelas</h1>
+            <p class="sub">Catat uang kas, lihat siapa yang sudah bayar.</p>
+        </div>
+        <label class="field">Bulan
+            <input type="month" id="bulan">
+        </label>
+    </header>
 
+    <section class="summary" aria-label="Ringkasan">
+        <div class="card saldo"><span>Saldo total</span><strong id="saldo">Rp0</strong></div>
+        <div class="card"><span>Pemasukan bulan ini</span><strong id="masuk" class="in">Rp0</strong></div>
+        <div class="card"><span>Pengeluaran bulan ini</span><strong id="keluar" class="out">Rp0</strong></div>
+    </section>
 
+    <div class="grid">
 
+        <section class="panel">
+            <h2>Transaksi</h2>
+            <form id="form-tx" class="form">
+                <label class="field">Tanggal <input type="date" id="tx-tanggal" required></label>
+                <label class="field">Jenis
+                    <select id="tx-jenis">
+                        <option value="masuk">Pemasukan</option>
+                        <option value="keluar">Pengeluaran</option>
+                    </select>
+                </label>
+                <label class="field">Jumlah (Rp) <input type="number" id="tx-jumlah" min="1" required></label>
+                <label class="field wide">Keterangan <input type="text" id="tx-ket" placeholder="Contoh: beli spidol" required></label>
+                <button class="btn" type="submit">Simpan transaksi</button>
+            </form>
 
+            <div class="bar">
+                <span id="tx-count"></span>
+                <button class="btn btn-ghost" id="export" type="button">Unduh CSV</button>
+            </div>
+            <ul id="tx-list" class="list"></ul>
+        </section>
 
+        <section class="panel">
+            <h2>Iuran anggota</h2>
+            <form id="form-member" class="form">
+                <label class="field wide">Nama anggota <input type="text" id="m-nama" required></label>
+                <button class="btn" type="submit">Tambah anggota</button>
+            </form>
+            <label class="field iuran">Iuran per bulan (Rp)
+                <input type="number" id="iuran" min="0">
+            </label>
+            <p class="bar"><span id="m-count"></span></p>
+            <ul id="m-list" class="list"></ul>
+        </section>
 
-
+    </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
